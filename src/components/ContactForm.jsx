@@ -40,7 +40,7 @@ export default function ContactForm() {
 
             setStatus({
                 type: 'success',
-                message: 'Thank you! Your message has been sent successfully. We\'ll get back to you soon.'
+                message: 'Thank you! Your message has been sent successfully to wagih@cyberinfoworld.com. We\'ll get back to you soon.'
             })
 
             setFormData({
@@ -130,7 +130,7 @@ export default function ContactForm() {
                                     </div>
                                     <div className="ml-4">
                                         <h4 className="text-lg font-semibold text-white mb-1">Location</h4>
-                                        <p className="text-gray-400">Southgate, London, UK</p>
+                                        <p className="text-gray-400">United Kingdom</p>
                                     </div>
                                 </div>
                             </div>
@@ -150,8 +150,8 @@ export default function ContactForm() {
                     >
                         <form onSubmit={handleSubmit} className="glass p-8 rounded-2xl">
                             <div className="space-y-6">
-                                <div>
-                                    <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">
+                                <div className="fluorescent-green-edge-animated p-1 rounded-lg">
+                                    <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2 px-3 pt-2">
                                         Name *
                                     </label>
                                     <input
@@ -161,13 +161,13 @@ export default function ContactForm() {
                                         required
                                         value={formData.name}
                                         onChange={handleChange}
-                                        className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                        className="w-full px-4 py-3 bg-gray-800/50 border-none text-white placeholder-gray-500 focus:outline-none"
                                         placeholder="Your name"
                                     />
                                 </div>
 
-                                <div>
-                                    <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
+                                <div className="fluorescent-green-edge-animated p-1 rounded-lg">
+                                    <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2 px-3 pt-2">
                                         Email *
                                     </label>
                                     <input
@@ -177,13 +177,13 @@ export default function ContactForm() {
                                         required
                                         value={formData.email}
                                         onChange={handleChange}
-                                        className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                        className="w-full px-4 py-3 bg-gray-800/50 border-none text-white placeholder-gray-500 focus:outline-none"
                                         placeholder="your.email@example.com"
                                     />
                                 </div>
 
-                                <div>
-                                    <label htmlFor="phone" className="block text-sm font-medium text-gray-300 mb-2">
+                                <div className="fluorescent-green-edge-animated p-1 rounded-lg">
+                                    <label htmlFor="phone" className="block text-sm font-medium text-gray-300 mb-2 px-3 pt-2">
                                         Phone
                                     </label>
                                     <input
@@ -192,13 +192,13 @@ export default function ContactForm() {
                                         name="phone"
                                         value={formData.phone}
                                         onChange={handleChange}
-                                        className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                        className="w-full px-4 py-3 bg-gray-800/50 border-none text-white placeholder-gray-500 focus:outline-none"
                                         placeholder="+44 1234 567890"
                                     />
                                 </div>
 
-                                <div>
-                                    <label htmlFor="company" className="block text-sm font-medium text-gray-300 mb-2">
+                                <div className="fluorescent-green-edge-animated p-1 rounded-lg">
+                                    <label htmlFor="company" className="block text-sm font-medium text-gray-300 mb-2 px-3 pt-2">
                                         Company
                                     </label>
                                     <input
@@ -207,13 +207,13 @@ export default function ContactForm() {
                                         name="company"
                                         value={formData.company}
                                         onChange={handleChange}
-                                        className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                        className="w-full px-4 py-3 bg-gray-800/50 border-none text-white placeholder-gray-500 focus:outline-none"
                                         placeholder="Your company name"
                                     />
                                 </div>
 
-                                <div>
-                                    <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-2">
+                                <div className="fluorescent-green-edge-animated p-1 rounded-lg">
+                                    <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-2 px-3 pt-2">
                                         Message *
                                     </label>
                                     <textarea
@@ -223,15 +223,15 @@ export default function ContactForm() {
                                         rows="4"
                                         value={formData.message}
                                         onChange={handleChange}
-                                        className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                                        className="w-full px-4 py-3 bg-gray-800/50 border-none text-white placeholder-gray-500 focus:outline-none resize-none"
                                         placeholder="Tell us about your project or inquiry..."
                                     ></textarea>
                                 </div>
 
                                 {status.message && (
                                     <div className={`p-4 rounded-lg ${status.type === 'success'
-                                            ? 'bg-green-500/20 border border-green-500 text-green-300'
-                                            : 'bg-red-500/20 border border-red-500 text-red-300'
+                                        ? 'bg-green-500/20 border border-green-500 text-green-300'
+                                        : 'bg-red-500/20 border border-red-500 text-red-300'
                                         }`}>
                                         {status.message}
                                     </div>
@@ -240,7 +240,7 @@ export default function ContactForm() {
                                 <button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className="neon-button w-full px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold text-lg hover:shadow-lg hover:shadow-blue-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                                    className="circular-glow w-full px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold text-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
                                     {isSubmitting ? 'Sending...' : 'Send Message'}
                                 </button>

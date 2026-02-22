@@ -29,19 +29,19 @@ export default function About() {
                             with the technology and knowledge they need to thrive in the digital age.
                         </p>
                         <p className="text-lg text-gray-300 mb-8">
-                            Based in <span className="text-cyan-400 font-semibold">Southgate, London</span>, we serve clients
+                            Based in the <span className="text-cyan-400 font-semibold">United Kingdom</span>, we serve clients
                             across the UK and internationally, providing 24/7 support and proactive solutions that drive
                             business growth and operational excellence.
                         </p>
 
                         <div className="grid grid-cols-2 gap-6">
-                            <div className="glass p-4 rounded-lg">
-                                <div className="text-3xl font-bold text-blue-400 mb-2">Enterprise</div>
-                                <div className="text-gray-300">Grade Solutions</div>
+                            <div className="glass p-6 rounded-lg neon-glow">
+                                <div className="text-4xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent mb-2">Enterprise</div>
+                                <div className="text-gray-200">Grade Solutions</div>
                             </div>
-                            <div className="glass p-4 rounded-lg">
-                                <div className="text-3xl font-bold text-purple-400 mb-2">Certified</div>
-                                <div className="text-gray-300">Professionals</div>
+                            <div className="glass p-6 rounded-lg neon-glow">
+                                <div className="text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-2">Certified</div>
+                                <div className="text-gray-200">Professionals</div>
                             </div>
                         </div>
                     </motion.div>

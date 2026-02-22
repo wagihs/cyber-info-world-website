@@ -5,39 +5,45 @@ import { useRef } from 'react'
 const services = [
     {
         title: 'Managed IT & Cybersecurity',
-        description: 'Comprehensive IT infrastructure management with advanced threat protection, 24/7 monitoring, and proactive security measures.',
+        description: 'Comprehensive IT infrastructure management with advanced threat protection, 24/7 monitoring, proactive security measures, and compliance support.',
         icon: '🛡️',
-        features: ['24/7 Monitoring', 'Threat Detection', 'Compliance Management', 'Incident Response']
+        price: 'From £250/mo',
+        features: ['24/7 Monitoring', 'Threat Detection', 'Compliance Management', 'Hardware-as-a-Service']
     },
     {
         title: 'AI Training & Consultancy',
-        description: 'Expert-led AI training programs and strategic consultancy to help your team leverage artificial intelligence effectively.',
+        description: 'Expert-led AI training programs and strategic consultancy to help your team leverage artificial intelligence effectively and securely.',
         icon: '🤖',
-        features: ['Custom Training', 'AI Strategy', 'Implementation Support', 'Best Practices']
+        price: 'From £500',
+        features: ['Custom Training', 'AI Strategy', 'AI for Cybersecurity', 'Implementation Support']
     },
     {
         title: 'Strategic IT Advisory',
-        description: 'Strategic guidance to align your IT infrastructure with business objectives and drive digital transformation.',
+        description: 'Fractional CTO/CISO services providing strategic IT and security guidance, technology roadmaps, and risk management.',
         icon: '💡',
-        features: ['IT Strategy', 'Digital Transformation', 'Technology Roadmap', 'Cost Optimization']
+        price: 'From £1,000/mo',
+        features: ['IT Strategy', 'Digital Transformation', 'Technology Roadmap', 'Risk Management']
     },
     {
         title: 'Web Development',
         description: 'Modern, responsive web applications built with cutting-edge technologies to elevate your digital presence.',
         icon: '🌐',
-        features: ['Custom Development', 'Responsive Design', 'E-commerce', 'API Integration']
+        price: 'From £750',
+        features: ['Custom Development', 'Responsive Design', 'E-commerce', 'IONOS Hosting']
     },
     {
-        title: 'Cloud Solutions',
-        description: 'Scalable cloud infrastructure and migration services to enhance flexibility and reduce operational costs.',
-        icon: '☁️',
-        features: ['Cloud Migration', 'Infrastructure as Code', 'Multi-Cloud', 'Cost Optimization']
+        title: 'Data Center Maintenance',
+        description: 'Enterprise-grade data center services including 24/7 infrastructure monitoring, hardware lifecycle support, and disaster recovery.',
+        icon: '🏢',
+        price: 'From £700/mo',
+        features: ['24/7 Infrastructure Monitoring', 'Hardware Lifecycle Support', 'Network & Security Management', 'Backup & DR Planning']
     },
     {
-        title: 'Data Analytics',
-        description: 'Transform your data into actionable insights with advanced analytics and business intelligence solutions.',
-        icon: '📊',
-        features: ['Data Visualization', 'Predictive Analytics', 'BI Dashboards', 'Reporting']
+        title: 'Compliance-as-a-Service',
+        description: 'Specialized compliance support for regulated industries including GDPR audits, policy development, and ongoing monitoring.',
+        icon: '📋',
+        price: 'From £500',
+        features: ['IT Compliance Audits', 'Policy Development', 'GDPR/HIPAA Support', 'Ongoing Monitoring']
     }
 ]
 
@@ -46,7 +52,7 @@ export default function Services() {
     const isInView = useInView(ref, { once: true, margin: "-100px" })
 
     return (
-        <section id="services" className="py-20 bg-gray-900" ref={ref}>
+        <section id="services" className="py-20 bg-transparent" ref={ref}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -69,19 +75,24 @@ export default function Services() {
                             initial={{ opacity: 0, y: 30 }}
                             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
                             transition={{ duration: 0.6, delay: index * 0.1 }}
-                            className="glass p-6 rounded-xl hover:bg-white/10 transition-all group hover:scale-105 duration-300"
+                            className="p-8 rounded-xl transition-all group fluorescent-green-edge-animated cursor-pointer"
                         >
-                            <div className="text-5xl mb-4">{service.icon}</div>
-                            <h3 className="text-2xl font-bold mb-3 text-white group-hover:text-blue-400 transition-colors">
+                            <div className="text-6xl mb-6">{service.icon}</div>
+                            <h3 className="text-2xl font-bold mb-3 text-white group-hover:bg-gradient-to-r group-hover:from-cyan-400 group-hover:to-blue-400 group-hover:bg-clip-text group-hover:text-transparent transition-all">
                                 {service.title}
                             </h3>
-                            <p className="text-gray-400 mb-4">
+                            <div className="mb-4">
+                                <span className="inline-block px-4 py-2 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-cyan-400/30 rounded-full text-cyan-300 font-semibold text-sm">
+                                    {service.price}
+                                </span>
+                            </div>
+                            <p className="text-gray-300 mb-6 leading-relaxed">
                                 {service.description}
                             </p>
-                            <ul className="space-y-2">
+                            <ul className="space-y-3">
                                 {service.features.map((feature, idx) => (
-                                    <li key={idx} className="flex items-center text-gray-300">
-                                        <span className="text-blue-400 mr-2">✓</span>
+                                    <li key={idx} className="flex items-center text-gray-200">
+                                        <span className="text-cyan-400 mr-3 text-lg">✓</span>
                                         {feature}
                                     </li>
                                 ))}

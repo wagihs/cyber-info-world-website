@@ -20,34 +20,81 @@
 body {
   margin: 0;
   min-height: 100vh;
+  background: #0a0a0a;
+  position: relative;
 }
 
-/* Glassmorphism utility */
+spline-viewer {
+  pointer-events: auto;
+}
+
+/* SVG Grid Overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Enhanced Glassmorphism */
 .glass {
   background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Neon Glow Effect */
+.neon-glow {
+  transition: all 0.3s ease;
+}
+
+.neon-glow:hover {
+  filter: drop-shadow(0 0 15px rgba(6, 182, 212, 0.5));
+  transform: translateY(-2px);
 }
 
 /* Gradient text */
 .gradient-text {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* Neon glow button */
+/* Neon button with pulse */
 .neon-button {
   position: relative;
   overflow: hidden;
   transition: all 0.3s ease;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 .neon-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.6), 0 0 60px rgba(139, 92, 246, 0.4);
+  animation: none;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+  }
 }
 
 /* Scroll animations */
@@ -60,8 +107,130 @@ body {
     opacity: 0;
     transform: translateY(30px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Fluorescent Green Edge Glow for Services & Forms (Animated) */
+.fluorescent-green-edge-animated {
+  position: relative;
+  background: rgba(10, 10, 10, 0.8);
+  border: 1px solid rgba(34, 197, 94, 0.1);
+  transition: all 0.4s ease;
+  overflow: hidden;
+  border-radius: 0.75rem;
+}
+
+.fluorescent-green-edge-animated::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: conic-gradient(from 0deg,
+      transparent,
+      #22c55e,
+      transparent 20%);
+  animation: rotateGlow 3s linear infinite;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.fluorescent-green-edge-animated:hover::before,
+.fluorescent-green-edge-animated:focus-within::before {
+  opacity: 1;
+}
+
+/* Mask to keep animation only on the edge */
+.fluorescent-green-edge-animated::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  background: rgba(10, 10, 10, 0.95);
+  border-radius: 0.7rem;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Ensure content stays above the mask */
+.fluorescent-green-edge-animated>* {
+  position: relative;
+  z-index: 2;
+}
+
+.fluorescent-green-edge-animated:hover {
+  border-color: #22c55e;
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.2);
+}
+
+/* Header optimization - less heavy blur on mobile/laggy environments */
+.header-glass {
+  background: rgba(10, 10, 10, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Circular Edge Glow Animation for Buttons */
+.circular-glow {
+  position: relative;
+  z-index: 1;
+  background: rgba(10, 10, 10, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circular-glow::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(transparent,
+      rgba(6, 182, 212, 0.3),
+      rgba(139, 92, 246, 0.3),
+      transparent 30%);
+  animation: rotateGlow 4s linear infinite;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.circular-glow:hover::before {
+  opacity: 1;
+}
+
+@keyframes rotateGlow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Redefined Mesh Gradient for better robot contrast */
+@keyframes meshGradient {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.mesh-gradient {
+  background: linear-gradient(135deg, #020617, #0f172a, #1e1b4b, #1e1b4b);
+  background-size: 400% 400%;
+  animation: meshGradient 15s ease infinite;
 }

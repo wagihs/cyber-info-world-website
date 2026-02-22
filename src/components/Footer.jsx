@@ -4,7 +4,10 @@ export default function Footer() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
                     <div>
-                        <h3 className="text-white font-bold text-lg mb-4">Cyber Info World</h3>
+                        <div className="flex items-center gap-2 mb-4">
+                            <img src="/logo.png" alt="Logo" className="w-8 h-8 object-contain" />
+                            <h3 className="text-white font-bold text-lg">Cyber Info World</h3>
+                        </div>
                         <p className="text-sm">
                             Enterprise-grade IT & AI solutions for modern businesses.
                             Empowering organizations with cutting-edge technology and expertise.
@@ -34,7 +37,7 @@ export default function Footer() {
 
                 <div className="border-t border-gray-800 pt-8 text-center text-sm">
                     <p>&copy; {new Date().getFullYear()} Cyber Info World. All rights reserved.</p>
-                    <p className="mt-2">Registered in Southgate, London | Owner: Wagih Saqqaw</p>
+                    <p className="mt-2">Registered in the United Kingdom | Owner: Wagih Saqqaw</p>
                 </div>
             </div>
         </footer>
